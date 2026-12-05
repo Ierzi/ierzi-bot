@@ -30,10 +30,10 @@ jobs:
 
       - name: Restart bot
         run: |
-          sudo systemctl restart ierzi-bot
+          sudo systemctl restart ierzibot
 
       - name: Check bot
         run: |
           sleep 5
-          sudo systemctl is-active --quiet ierzi-bot
+          sudo systemctl is-active --quiet ierzibot
           echo "Bot is running!"
