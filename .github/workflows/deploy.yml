@@ -4,23 +4,28 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:
     name: Deploy bot
-    runs-on: self-hosted
+    runs-on: [self-hosted, gcp]
     permissions:
       contents: read
 
     steps:
       - name: Update repository
         run: |
-          cd /home/ierzi/Documents/coding/ierzi-bot
+          cd "$HOME/ierzi-bot"
           git pull origin main
 
       - name: Install dependencies
         run: |
-          cd /home/ierzi/Documents/coding/ierzi-bot
+          cd "$HOME/ierzi-bot"
           .venv/bin/pip install -r requirements.txt
 
       - name: Restart bot
@@ -29,6 +34,6 @@ jobs:
 
       - name: Check bot
         run: |
+          sleep 5
           sudo systemctl is-active --quiet ierzi-bot
           echo "Bot is running!"
-
