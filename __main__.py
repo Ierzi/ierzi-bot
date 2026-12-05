@@ -832,12 +832,10 @@ async def start_bot():
     try:
         await db.init_pool()
     except DatabaseError as e:
-        console.print(f"[red]{e}[/red]")
-        console.print("Create the database if needed, and apply schema.sql.")
+        console.print(f"[red]Database error: {e}[/red]")
         raise SystemExit(1)
     except Exception as e:  # noqa: BLE001
         console.print(f"[red]Could not connect to Postgres: {e}[/red]")
-        console.print("Check that Postgres is running and reachable.")
         raise SystemExit(1)
     try:
         await load_cogs()
